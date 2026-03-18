@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bizning xotiralar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+    .login-screen, .site {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .card h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+    .card p {
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      margin-top: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.95; }
+    .error {
+      color: #dc2626;
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 18px;
+    }
+    .site {
+      display: none;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 0;
+    }
+    .wrapper {
+      width: 100%;
+    }
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+      padding: 56px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 38px;
+    }
+    .hero p {
+      margin-top: 12px;
+      font-size: 18px;
+      opacity: 0.95;
+    }
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .photo {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .photo img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .caption {
+      padding: 14px;
+      font-size: 15px;
+    }
+    .footer {
+      text-align: center;
+      color: #6b7280;
+      padding: 24px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-screen" id="loginScreen">
+    <div class="card">
+      <h1>Energetiklar</h1>
+      <p>Saytga kirish uchun parolni kiriting.</p>
+      <input type="password" id="passwordInput" placeholder="Parol" />
+      <button onclick="checkPassword()">Kirish</button>
+      <div class="error" id="errorText"></div>
+    </div>
+  </div>
+
+  <div class="site" id="siteContent">
+    <div class="wrapper">
+      <div class="hero">
+        <h1>Energetiklar</h1>
+        <p>2026-yil bitiruvchilari</p>
+      </div>
+
+      <div class="section">
+        <h2>Guruh rasmlari</h2>
+        <div class="gallery">
+          <div class="photo">
+            <img src="img1.jpg" alt="1-rasm">
+            <div class="caption">Dars jarayonidan</div>
+          </div>
+          <div class="photo">
+            <img src="img2.jpg" alt="2-rasm">
+            <div class="caption">Sinfdoshlar bilan</div>
+          </div>
+          <div class="photo">
+            <img src="img3.jpg" alt="3-rasm">
+            <div class="caption">Birgalikdagi ovqat</div>
+          </div>
+          <div class="photo">
+            <img src="img4.jpg" alt="4-rasm">
+            <div class="caption">Amaliyot kuni</div>
+          </div>
+          <div class="photo">
+            <img src="img5.jpg" alt="5-rasm">
+            <div class="caption">Kechki uchrashuv</div>
+          </div>
+          <div class="photo">
+            <img src="img6.jpg" alt="6-rasm">
+            <div class="caption">Do‘stlar davrasi</div>
+          </div>
+          <div class="photo">
+            <img src="img7.jpg" alt="7-rasm">
+            <div class="caption">Qishki xotira</div>
+          </div>
+          <div class="photo">
+            <img src="img8.jpg" alt="8-rasm">
+            <div class="caption">Darsdan lavha</div>
+          </div>
+        </div>
+      </div>
+          <div class="photo">
+            <img src="https://via.placeholder.com/600x700?text=2-rasm" alt="2-rasm">
+            <div class="caption">2-rasm uchun izoh</div>
+          </div>
+          <div class="photo">
+            <img src="https://via.placeholder.com/600x700?text=3-rasm" alt="3-rasm">
+            <div class="caption">3-rasm uchun izoh</div>
+          </div>
+          <div class="photo">
+            <img src="https://via.placeholder.com/600x700?text=4-rasm" alt="4-rasm">
+            <div class="caption">4-rasm uchun izoh</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        © 2026-yil bitiruvchilari
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = "41122EEEJizzax";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const errorText = document.getElementById("errorText");
+      const loginScreen = document.getElementById("loginScreen");
+      const siteContent = document.getElementById("siteContent");
+
+      if (input === correctPassword) {
+        loginScreen.style.display = "none";
+        siteContent.style.display = "flex";
+      } else {
+        errorText.textContent = "Parol noto‘g‘ri.";
+      }
+    }
+  </script>
+</body>
+</html>
