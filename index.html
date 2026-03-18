@@ -3,216 +3,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizning xotiralar</title>
+  <title>Energetiklar</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #1f2937;
+      background: #f3f4f6;
+      color: #111827;
     }
-    .login-screen, .site {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: white;
-      border-radius: 18px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      text-align: center;
-    }
-    .card h1 {
-      margin-top: 0;
-      font-size: 28px;
-    }
-    .card p {
-      color: #4b5563;
-      line-height: 1.5;
-    }
-    input {
-      width: 100%;
-      padding: 14px;
-      margin-top: 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      font-size: 16px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 14px;
-      border: none;
-      border-radius: 12px;
-      background: #2563eb;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover { opacity: 0.95; }
-    .error {
-      color: #dc2626;
-      margin-top: 12px;
-      font-size: 14px;
-      min-height: 18px;
-    }
-    .site {
-      display: none;
-      align-items: flex-start;
-      justify-content: flex-start;
-      min-height: 100vh;
-      padding: 0;
-    }
-    .wrapper {
-      width: 100%;
-    }
-    .hero {
+
+    .header {
       background: linear-gradient(135deg, #2563eb, #7c3aed);
       color: white;
-      padding: 56px 20px;
       text-align: center;
+      padding: 60px 20px;
     }
-    .hero h1 {
+
+    .header h1 {
       margin: 0;
-      font-size: 38px;
+      font-size: 42px;
     }
-    .hero p {
-      margin-top: 12px;
-      font-size: 18px;
-      opacity: 0.95;
+
+    .header p {
+      margin: 12px 0 0;
+      font-size: 20px;
     }
+
     .section {
-      max-width: 1100px;
+      max-width: 1250px;
       margin: 0 auto;
-      padding: 32px 20px;
+      padding: 36px 20px 50px;
     }
+
+    .section h2 {
+      margin: 0 0 24px;
+      font-size: 28px;
+    }
+
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
     }
-    .photo {
+
+    .card {
       background: white;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
     }
-    .photo img {
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card img {
       width: 100%;
-      height: 240px;
+      height: 280px;
       object-fit: cover;
       display: block;
     }
+
     .caption {
-      padding: 14px;
-      font-size: 15px;
+      padding: 15px 16px;
+      font-size: 18px;
+      font-weight: 500;
     }
+
     .footer {
       text-align: center;
       color: #6b7280;
-      padding: 24px;
+      padding: 10px 20px 30px;
       font-size: 14px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal img {
+      max-width: 92%;
+      max-height: 86vh;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .close-btn,
+    .nav-btn {
+      position: absolute;
+      border: none;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+
+    .close-btn {
+      top: 16px;
+      right: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .nav-btn {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      font-size: 28px;
+    }
+
+    .nav-btn:hover,
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .prev-btn {
+      left: 16px;
+    }
+
+    .next-btn {
+      right: 16px;
+    }
+
+    .counter {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+    }
+
+    .hint {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    @media (max-width: 700px) {
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .header p {
+        font-size: 17px;
+      }
+
+      .section h2 {
+        font-size: 24px;
+      }
+
+      .card img {
+        height: 240px;
+      }
+
+      .nav-btn {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+      }
+
+      .close-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 26px;
+      }
+
+      .hint {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="login-screen" id="loginScreen">
-    <div class="card">
-      <h1>Energetiklar</h1>
-      <p>Saytga kirish uchun parolni kiriting.</p>
-      <input type="password" id="passwordInput" placeholder="Parol" />
-      <button onclick="checkPassword()">Kirish</button>
-      <div class="error" id="errorText"></div>
+
+  <div class="header">
+    <h1>Energetiklar</h1>
+    <p>2026-yil bitiruvchilari</p>
+  </div>
+
+  <div class="section">
+    <h2>Guruh rasmlari</h2>
+
+    <div class="gallery">
+      <div class="card" onclick="openModal(0)">
+        <img src="img1.jpg" alt="1-rasm" />
+        <div class="caption">Birgalikdagi ovqat</div>
+      </div>
+
+      <div class="card" onclick="openModal(1)">
+        <img src="img2.jpg" alt="2-rasm" />
+        <div class="caption">Quyosh paneli amaliyotida</div>
+      </div>
+
+      <div class="card" onclick="openModal(2)">
+        <img src="img3.jpg" alt="3-rasm" />
+        <div class="caption">yaxshi kunlarning birida</div>
+      </div>
+
+      <div class="card" onclick="openModal(3)">
+        <img src="img4.jpg" alt="4-rasm" />
+        <div class="caption">Yangi yil archasi</div>
+      </div>
+
+      <div class="card" onclick="openModal(4)">
+        <img src="img5.jpg" alt="5-rasm" />
+        <div class="caption">Zakovat</div>
+      </div>
+
+      <div class="card" onclick="openModal(5)">
+        <img src="img6.jpg" alt="6-rasm" />
+        <div class="caption">Talabalar kuni</div>
+      </div>
+
+      <div class="card" onclick="openModal(6)">
+        <img src="img7.jpg" alt="7-rasm" />
+        <div class="caption">Talabalar kuni 2</div>
+      </div>
+
+      <div class="card" onclick="openModal(7)">
+        <img src="img8.jpg" alt="8-rasm" />
+        <div class="caption">Kursdoshlar bilan</div>
+      </div>
     </div>
   </div>
 
-  <div class="site" id="siteContent">
-    <div class="wrapper">
-      <div class="hero">
-        <h1>Energetiklar</h1>
-        <p>2026-yil bitiruvchilari</p>
-      </div>
+  <div class="footer">
+    © 2026-yil bitiruvchilari
+  </div>
 
-      <div class="section">
-        <h2>Guruh rasmlari</h2>
-        <div class="gallery">
-          <div class="photo">
-            <img src="img1.jpg" alt="1-rasm">
-            <div class="caption">Dars jarayonidan</div>
-          </div>
-          <div class="photo">
-            <img src="img2.jpg" alt="2-rasm">
-            <div class="caption">Sinfdoshlar bilan</div>
-          </div>
-          <div class="photo">
-            <img src="img3.jpg" alt="3-rasm">
-            <div class="caption">Birgalikdagi ovqat</div>
-          </div>
-          <div class="photo">
-            <img src="img4.jpg" alt="4-rasm">
-            <div class="caption">Amaliyot kuni</div>
-          </div>
-          <div class="photo">
-            <img src="img5.jpg" alt="5-rasm">
-            <div class="caption">Kechki uchrashuv</div>
-          </div>
-          <div class="photo">
-            <img src="img6.jpg" alt="6-rasm">
-            <div class="caption">Do‘stlar davrasi</div>
-          </div>
-          <div class="photo">
-            <img src="img7.jpg" alt="7-rasm">
-            <div class="caption">Qishki xotira</div>
-          </div>
-          <div class="photo">
-            <img src="img8.jpg" alt="8-rasm">
-            <div class="caption">Darsdan lavha</div>
-          </div>
-        </div>
-      </div>
-          <div class="photo">
-            <img src="https://via.placeholder.com/600x700?text=2-rasm" alt="2-rasm">
-            <div class="caption">2-rasm uchun izoh</div>
-          </div>
-          <div class="photo">
-            <img src="https://via.placeholder.com/600x700?text=3-rasm" alt="3-rasm">
-            <div class="caption">3-rasm uchun izoh</div>
-          </div>
-          <div class="photo">
-            <img src="https://via.placeholder.com/600x700?text=4-rasm" alt="4-rasm">
-            <div class="caption">4-rasm uchun izoh</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="footer">
-        © 2026-yil bitiruvchilari
-      </div>
+  <div class="modal" id="modal" onclick="outsideClose(event)">
+    <div class="modal-content">
+      <div class="hint">← → tugmalar yoki swipe ishlaydi</div>
+      <button class="close-btn" onclick="closeModal(event)">×</button>
+      <button class="nav-btn prev-btn" onclick="prevImage(event)">❮</button>
+      <img id="modalImg" src="" alt="Katta rasm" />
+      <button class="nav-btn next-btn" onclick="nextImage(event)">❯</button>
+      <div class="counter" id="counter">1 / 8</div>
     </div>
   </div>
 
   <script>
-    const correctPassword = "41122EEEJizzax";
+    const images = [
+      "img1.jpg",
+      "img2.jpg",
+      "img3.jpg",
+      "img4.jpg",
+      "img5.jpg",
+      "img6.jpg",
+      "img7.jpg",
+      "img8.jpg"
+    ];
 
-    function checkPassword() {
-      const input = document.getElementById("passwordInput").value;
-      const errorText = document.getElementById("errorText");
-      const loginScreen = document.getElementById("loginScreen");
-      const siteContent = document.getElementById("siteContent");
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
 
-      if (input === correctPassword) {
-        loginScreen.style.display = "none";
-        siteContent.style.display = "flex";
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const counter = document.getElementById("counter");
+
+    function openModal(index) {
+      currentIndex = index;
+      updateModalImage();
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(event) {
+      if (event) event.stopPropagation();
+      modal.classList.remove("open");
+      document.body.style.overflow = "auto";
+    }
+
+    function updateModalImage() {
+      modalImg.src = images[currentIndex];
+      counter.textContent = (currentIndex + 1) + " / " + images.length;
+    }
+
+    function nextImage(event) {
+      if (event) event.stopPropagation();
+      currentIndex = (currentIndex + 1) % images.length;
+      updateModalImage();
+    }
+
+    function prevImage(event) {
+      if (event) event.stopPropagation();
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      updateModalImage();
+    }
+
+    function outsideClose(event) {
+      if (event.target === modal) {
+        closeModal();
+      }
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (!modal.classList.contains("open")) return;
+
+      if (event.key === "Escape") {
+        closeModal();
+      } else if (event.key === "ArrowRight") {
+        nextImage();
+      } else if (event.key === "ArrowLeft") {
+        prevImage();
+      }
+    });
+
+    modal.addEventListener("touchstart", function(event) {
+      touchStartX = event.changedTouches[0].screenX;
+    });
+
+    modal.addEventListener("touchend", function(event) {
+      touchEndX = event.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) < 50) return;
+
+      if (diff < 0) {
+        nextImage();
       } else {
-        errorText.textContent = "Parol noto‘g‘ri.";
+        prevImage();
       }
     }
   </script>
+
 </body>
 </html>
